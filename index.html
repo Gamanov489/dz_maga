@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Smart Camera System - AI Detection</title>
+    <link rel="stylesheet" href="frontend/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Боковая панель с уведомлениями -->
+        <aside class="notifications-panel" id="notificationsPanel">
+            <div class="panel-header">
+                <h3 id="panelTitle">
+                    <span class="icon">🔔</span>
+                    <span class="title-text">Уведомления</span>
+                    <span class="badge" id="notificationsBadge">0</span>
+                </h3>
+            </div>
+            
+            <div class="panel-content" id="notificationsContent">
+                <div class="notifications-list" id="notificationsList">
+                    <div class="empty-state">
+                        <span class="icon">✅</span>
+                        <p>Нет уведомлений</p>
+                        <small>Обнаруженные объекты появятся здесь</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel-footer">
+                <button class="clear-all" id="clearAllNotifications">
+                    🗑 Очистить все
+                </button>
+            </div>
+        </aside>
+
+        <!-- Основная область с видео -->
+        <main class="main-content">
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <button id="toggleNotificationsBtn" class="toolbar-btn">
+                        📋 Уведомления
+                    </button>
+                    <div class="camera-info">
+                        <span class="dot"></span>
+                        <span id="cameraStatus">Подключение...</span>
+                    </div>
+                </div>
+                <div class="toolbar-right">
+                    <button id="connectAllBtn" class="toolbar-btn primary">▶ Подключить все</button>
+                    <button id="disconnectAllBtn" class="toolbar-btn danger">⏹ Отключить все</button>
+                </div>
+            </div>
+
+            <div class="video-grid" id="videoGrid"></div>
+        </main>
+    </div>
+
+    <!-- Модальное окно для просмотра уведомления -->
+    <div class="modal" id="notificationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Детали обнаружения</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="detection-image" id="modalImage">
+                    <img id="detectionImg" alt="Обнаруженный объект">
+                </div>
+                <div class="detection-info">
+                    <p><strong>Объект:</strong> <span id="detectionObject"></span></p>
+                    <p><strong>Камера:</strong> <span id="detectionCamera"></span></p>
+                    <p><strong>Время:</strong> <span id="detectionTime"></span></p>
+                    <p><strong>Уверенность:</strong> <span id="detectionConfidence"></span></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-false" id="markFalse">❌ Ложное срабатывание</button>
+                <button class="btn-true" id="markTrue">✅ Подтверждаю</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="frontend/js/script.js"></script>
+</body>
+</html>
